@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ollama-sync"
+version = "0.1.0"
+description = "Sync Ollama models and tags between multiple hosts via SSH or HTTP"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Dennis Reichenberg" }]
+keywords = ["ollama", "sync", "multi-host", "cli", "llm", "models"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Distributed Computing",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",
+    "PyYAML>=6.0",
+    "rich>=13.0",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-mock>=3", "ruff", "mypy"]
+
+[project.scripts]
+ollama-sync = "ollama_sync.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dennisreichenberg/ollama-sync"
+Repository = "https://github.com/dennisreichenberg/ollama-sync"
+Issues = "https://github.com/dennisreichenberg/ollama-sync/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
